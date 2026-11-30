@@ -20,18 +20,19 @@ External studios can use a different root folder, such as a user's home director
 There are two methods of version control for projects:
 
 - **Version Control (Recommended):**
-  Use Git-LFS to track changes to Blender files.
+  Use the project root as the Git repository and Git-LFS to track Blender files. Exclude `local` and `shared` as described in the [Git setup guide](git-setup.md).
 - **Disk Versions:**
   As a backup, new versions are saved in the relevant shot or asset directory when new [playblast](/pipeline/project-workflow/usage-playblast) versions are created.
 
-Choose the version management mode that matches your project's workflow.
+_This setting can be configured when using the [Setup Assistant](/studio-setup/setup_assistant.md)._
 
 ### Version Controlled Folder Layout
 ```bash
-project_name/
+project_name/         # Git repository root
     ├── local   # Local Blender & Preferences
     ├── shared  # Symlink or sync folder (Syncthing, Dropbox, etc)
-    ├── project_files # Version Controlled (Git-LFS, etc)
+    ├── .blender_project # Expo Manager project configuration
+    ├── project_files # Production files tracked in the project repository
     ├── tools         # Helper scripts and tools
     └── render  # Symlink to Render Farm Output (optional)
 ```
@@ -60,8 +61,11 @@ For simplicity, this guide assumes you are working within your system's **home f
   mkdir %HOMEPATH%\data
   ```
 
-Next, create the project folder and all subfolders.
-Create the project folders using the [Project Folder Setup](/tools/scripts/project-tools/folder_structure_setup.md) guide.
+Next, create the project folder and base folders. This can be handled by
+[`setup_assistant.py`](/studio-setup/setup_assistant.md) or
+[created manually](/tools/scripts/project-tools/folder_structure_setup.md).
+Expo Manager creates the configured production and editorial subfolders as
+they are needed.
 
 ### Full Folder Structure Overview
 ```bash
@@ -108,3 +112,6 @@ data/
     │   └── tools # Project support scripts
     └── render # Symlink to Flamenco Render Farm Output
 ```
+
+The Setup Assistant also creates `.blender_project/expo_config.toml` at the
+project root. An optional render farm output can be mounted separately.

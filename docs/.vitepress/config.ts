@@ -208,10 +208,13 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: 'Overview', link: '/studio-setup/introduction' },
+          { text: 'Installation', link: '/studio-setup/installation' },
           { text: 'Repository', link: '/studio-setup/repository' },
           { text: 'Folder Structure', link: '/studio-setup/folder_structure_overview' },
           { text: 'Python', link: '/studio-setup/python' },
           { text: 'Kitsu', link: '/studio-setup/kitsu_server' },
+          { text: 'Setup Assistant', link: '/studio-setup/setup_assistant' },
+          { text: 'Deployment Assistant', link: '/studio-setup/deployment_assistant' },
           { text: 'Git Setup', link: '/studio-setup/git-setup' },
           { text: 'Syncthing Setup', link: '/studio-setup/syncthing-setup' },
           {
@@ -219,8 +222,7 @@ export default defineConfig({
             link: '/tools/scripts/project-tools/overview',
             collapsed: true,
             items: [
-              { text: 'Populating Shared', link: '/tools/scripts/project-tools/folder-structure-setup/populating_shared' },
-              { text: 'Populating Project Files', link: '/tools/scripts/project-tools/folder-structure-setup/populating_project_files' },
+              { text: 'Project Folder Setup', link: '/tools/scripts/project-tools/folder_structure_setup' },
               { text: 'Blender Setup', link: '/tools/scripts/project-tools/project-blender' },
               { text: 'Extensions Setup', link: '/tools/scripts/project-tools/extensions_setup' },
               { text: 'Add-ons Preferences', link: '/tools/scripts/project-tools/addon_preferences' },

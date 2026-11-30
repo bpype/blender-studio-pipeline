@@ -30,6 +30,9 @@ This will create the basic directories for your production:
 - `local`: This is where the local copy of Blender and the add-ons will be installed.
 - `shared`: This is the folder that should be shared over the network.
 - `project_files`: This is the version-controlled folder where the `.blend` production files will live.
+- `tools`: Scripts for managing and running the project.
+
+Project Files / Shared sub-folders are created by Expo Manager as they are needed, depending on your [project configuration](/addons/expo-manager/configuration.md).
 
 4. Create the render directory (optional):
 ```bash
