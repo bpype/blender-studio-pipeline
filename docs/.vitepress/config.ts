@@ -166,6 +166,7 @@ export default defineConfig({
                   { text: 'File Builder', link: '/addons/expo-manager/file_builder.md' },
                   { text: 'Shots', link: '/addons/expo-manager/shot.md' },
                   { text: 'Assets', link: '/addons/expo-manager/asset.md' },
+                  { text: 'Sequences', link: '/addons/expo-manager/sequence.md' },
                   { text: 'Editing', link: '/addons/expo-manager/edit.md' },
                   { text: 'Render Review', link: '/addons/expo-manager/render-review.md' },
                   { text: 'Conventions', link: '/addons/expo-manager/conventions.md' },

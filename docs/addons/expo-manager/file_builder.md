@@ -20,11 +20,12 @@ Create a Python file at the `hooks_file` path in your project configuration. Hoo
 
 Hooks can apply to one Task Type, a list of Task Types, or every Shot Task. They match the Kitsu Task Type's **short name** when one is set, falling back to the full name otherwise. Matching is case-sensitive, so the example below only applies to the Animation Task when its matching name is `Animation`.
 
-The [Shot Builder settings](configuration.md#shot-builder) also control camera setup with `link_camera_rig_task_types` and `camera_name`, action naming with `action_name`, and overrides for cast assets with `asset_type_to_override`. The `hooks_file` and `templates_dir` settings are described under [Shared Paths](configuration.md#shared-paths).
+The [Shot Builder settings](configuration.md#shot-builder) also control camera setup with `link_camera_rig_task_types` and `camera_name`, which Task Types get cast Assets linked in with `link_assets_task_types`, action naming with `action_name`, and overrides for cast assets with `asset_type_to_override`. The `hooks_file` and `templates_dir` settings are described under [Shared Paths](configuration.md#shared-paths).
 
 The following settings can be left empty to change optional shot assembly behavior:
 
 - `link_camera_rig_task_types`: An empty list skips camera setup for all Shot Task Types.
+- `link_assets_task_types`: An empty or missing list skips linking cast Assets for all Shot Task Types.
 - `output_col_create`: An empty mapping skips creating Task output collections; cast Assets are linked to the scene collection instead.
 - `output_col_link_mapping`: An empty mapping skips linking output collections from other Task Types.
 - `load_editorial_ref`: An empty mapping skips loading editorial references automatically.
@@ -94,4 +95,4 @@ Manually set the Asset Library path in Blender's preferences to point to your pr
 - **Mapping:** Each sequence file maps to a Sequence and Task Type on Kitsu.
 - **Templates:** To define a custom template for each Sequence Task Type, place a `.blend` file in the `templates_dir` defined in the [project configuration](configuration.md). File names must match the full Task Type name on Kitsu (not its short name or code), e.g. `Storyboard.blend`.
 
-The `patterns.Sequence` section determines the sequence file's location; see [Pattern Tokens](configuration.md#pattern-tokens).
+The `patterns.Sequence` section determines the sequence file's location; see [Pattern Tokens](configuration.md#pattern-tokens). See [Sequences](sequence.md#publish) for Sequence publishing.

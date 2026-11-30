@@ -57,6 +57,7 @@ Create a Publish for the Shot Task on Kitsu directly from your blend file. This 
 ![Shot Publish Preview](/media/addons/expo_manager/shot_publish_preview.jpg)
 
 - **Task Type**: The shot file's context determines its Task Type.
+- **Version**: Every Publish creates a new version by default. If `publish_overwrite` is enabled in the [project configuration](configuration.md#configuration-values), a Version dropdown lets you overwrite an existing version instead of creating a new one. The replacement media is uploaded as a new comment under that version number; the comment(s) that previously held that version keep their original text and date but have their media removed.
 - **Status**: Set your Task's status (Done, WIP, Retake, etc.) alongside your Shot revision.
 - **Comment**: Add details to accompany your Publish.
 - **Thumbnail Frame**: Select which frame (within the render frame of your timeline) to use as a thumbnail. Uses the current frame by default.

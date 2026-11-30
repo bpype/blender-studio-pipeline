@@ -19,6 +19,7 @@ These values belong at the top level of the TOML file, before any section headin
 | `kitsu_project_id` | ID of the production on Kitsu, required to [start a project session](introduction.md#setting-add-on-preferences). Find it in the production's URL after `/productions/`. |
 | `3d_start` | Default start frame for shot files. Each Shot's start frame is tracked on the Kitsu server; update it with [Push Frame Range](shot.md#frame-range). |
 | `version_backups` | Enables disk [backups](backups.md) when publishing and exposes the manual backup panel. |
+| `publish_overwrite` | Allows a Publish to overwrite an existing version on Kitsu instead of always creating a new one; see [Publishing](shot.md#publish-preview--publish-render). Defaults to `false`. |
 | `convention_required` | Require all [convention checks](conventions.md) to pass before publishing. |
 | `farm_job_type` | Flamenco job type used when [submitting a farm job](shot.md#submit-farm-job). Set this to a job type available on your Flamenco server. |
 
@@ -56,6 +57,8 @@ Use the tokens available for each entity in its patterns. Shot and Sequence work
 | `patterns.Edit` | [Edit](edit.md) patterns can use `{edit}` and `{episode}`. |
 
 `{episode}` is intended for TV projects. The `{delimiter}` and `{space}` tokens use the values from `[naming]`. Context detection needs the work-file path to identify its entity: include the relevant entity tokens, including `{edit}` for Edit files and `{task_type}` for Task-specific files. Tokens must be available to the entity and operation that resolves the pattern.
+#### Wild Card
+Writing an entity token with a trailing `*`, e.g. `{edit*}`, marks it as a prefix match in a `file` pattern: when resolving a filepath to a context, Expo matches any filename starting with that token (for example `{edit*}.blend` matches `EDIT01-v2.blend` as `EDIT01`). The star is ignored when building paths.
 
 ## Shared Paths
 
@@ -76,6 +79,7 @@ The `[shot_builder]` section and its subsections control shot assembly. For Task
 | --- | --- |
 | `frame_range_sync` | Enables the [Frame Range panel](shot.md#frame-range) and checks Shot timing when files are opened. Defaults to `true`. |
 | `link_camera_rig_task_types` | List of Shot Task Types for which the [builder](file_builder.md#shot-building) looks for a camera and creates one if needed. |
+| `link_assets_task_types` | List of Shot Task Types for which the [builder](file_builder.md#shot-building) links the Shot's cast Assets. Task Types not listed here skip Asset linking entirely. |
 | `camera_name` | Name of the camera the [builder](file_builder.md#shot-building) looks for in the Shot's output collection when camera setup is enabled. |
 | `action_name` | Naming pattern for actions created on armatures in overridden assets during [shot building](file_builder.md#shot-building). Supports `{shot}`, `{asset}`, `{delimiter}`, and `{space}`. |
 | `output_col_create` | Maps Task Types to booleans indicating whether the builder creates an [output collection](shot.md#output-collection). |
