@@ -1309,6 +1309,13 @@ def open_in_file_manager(path):
     else:
         subprocess.Popen(["xdg-open", path])
 
+def get_grease_pencil_compatibility(name: str):
+    """Safely return grease pencil object to maintain
+        backwards compatibility with Blender 4.2"""
+    if hasattr(bpy.data, "grease_pencils_v3"):
+        return bpy.data.grease_pencils_v3.new(name)
+    return bpy.data.grease_pencils.new(name)
+
 class BSBST_brush_style(bpy.types.PropertyGroup):
     name: bpy.props.StringProperty(default='')
     id_name: bpy.props.StringProperty(default='')
