@@ -162,7 +162,7 @@ class ASSETPIPE_PT_sync(Panel):
                 push_text += issues_text
         layout.operator("assetpipe.sync_push", text=sync_text, icon="FILE_REFRESH").pull = True
 
-        header, panel = layout.panel("Asset Pipeline Sync Steps")
+        header, panel = layout.panel("Asset Pipeline Sync Steps", default_closed=True)
         header.label(text="Steps")
         if panel:
             panel.separator()
