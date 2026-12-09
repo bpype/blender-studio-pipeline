@@ -214,13 +214,14 @@ class ASSETPIPE_OT_create_new_asset(Operator):
 
         starting_file = self._first_file_create(context, local_tls, asset_directory)
 
-        for task_layer_key in config.TASK_LAYER_TYPES:
-            if task_layer_key == "NONE" or task_layer_key in local_tls:
-                continue
-            self._remove_collections(context)
-            self._task_layer_file_create(context, task_layer_key, asset_directory)
+        if self.create_files:
+            for task_layer_key in config.TASK_LAYER_TYPES:
+                if task_layer_key == "NONE" or task_layer_key in local_tls:
+                    continue
+                self._remove_collections(context)
+                self._task_layer_file_create(context, task_layer_key, asset_directory)
 
-        # Create intial publish based on task layers.
+        # Create initial publish based on task layers.
         self._remove_collections(context)
         publish.create_next_published_file(
             context,
