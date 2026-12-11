@@ -430,7 +430,7 @@ def set_render_settings_movie(context: bpy.types.Context, output_path: Path) -> 
 
     # Format render settings.
     rd.resolution_percentage = 100
-    rd.image_settings.file_format = "FFMPEG"
+    rd.image_settings.media_type = "VIDEO"
     rd.ffmpeg.constant_rate_factor = "MEDIUM"
     rd.ffmpeg.codec = "H264"
     rd.ffmpeg.format = "MPEG4"
@@ -449,6 +449,7 @@ def set_render_settings_image_sequence(
 
     # Format render settings.
     rd.resolution_percentage = 100
+    rd.image_settings.media_type = "IMAGE"
     rd.image_settings.file_format = "JPEG"
     rd.image_settings.color_mode = "RGB"
     rd.image_settings.quality = 90
