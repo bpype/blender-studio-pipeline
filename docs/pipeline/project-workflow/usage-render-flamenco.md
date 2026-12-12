@@ -13,7 +13,7 @@ Once your first shot is animated, you are ready to render a publish of this shot
 </div>
 
 ## Render on Farm
-- Use the [`Submit Farm Job`](/addons/expo-manager/shot.md#submit-farm-job) operator to submit a farm job to Flamenco. Review & Approve your render via the [Render Review](usage-render-review.md) workflow.
+- Use the [`Submit Farm Job`](/addons/expo-manager/shot.md#submit-farm-job) operator to submit a farm job to Flamenco. Review and publish the render via the [Render Review](usage-render-review.md) workflow.
 
 ## Render Locally
-- Use the [`Publish Render`](/addons/expo-manager/shot.md#publish-preview--publish-render) operator to render your scene locally, then [import the render into your edit](usage-import-render.md). This skips Render Review.
+- Use the [`Publish Frames`](/addons/expo-manager/shot.md#publish-preview-publish-frames) operator to render your scene locally, then [import the render into your edit](usage-import-render.md). This skips Render Review.

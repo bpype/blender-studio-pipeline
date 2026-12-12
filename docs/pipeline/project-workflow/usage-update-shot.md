@@ -35,7 +35,7 @@ During production, a shot's length or position in the edit may change. Push the 
 
 ## Update Publish in Edit
 1. Open your edit .blend file and select the metadata strip or linked content strip for the shot you would like to update.
-2. In the Expo sidebar, select `Pull 1 Shot`. Enable `Import Latest Previews`, select the task type and an empty preview channel, then confirm to import the latest preview.
+2. In the Expo sidebar's Shot Publishes panel, select `Import Preview 1 Shot`. Select the task type and an empty preview channel, then confirm to import the latest preview.
 
 The import adds a new strip; remove or manage older preview strips as needed.
 

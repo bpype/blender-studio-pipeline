@@ -11,6 +11,8 @@ The `patterns.Sequence` section defines Sequence file and Publish paths; see [Pa
 ## Publish
 Create a Publish for the Sequence Task on Kitsu directly from your blend file, available from the Publish panel in the 3D Viewport and Sequence Editor. This creates a [Publish revision and comment](https://kitsu.cg-wire.com/guides/review-publishing/publish/#publish-a-preview-as-a-version) on the specified Kitsu Task. If publishing backups are enabled, this also creates a [backup version](backups.md).
 
+A folder button next to the Publish operator opens the Sequence Task's `publish_dir` once it exists.
+
 ![Sequence Publish](/media/addons/expo_manager/sequence_publish.jpg)
 
 - **Task Type**: The sequence file's context determines its Task Type.

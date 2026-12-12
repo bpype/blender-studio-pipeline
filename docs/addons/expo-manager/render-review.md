@@ -5,7 +5,7 @@ Prerequisites:
 - Your Flamenco server must be configured according to the [Studio Setup](/studio-setup/flamenco_setup.md) guide.
 - You must have submitted at least one farm job using the [Submit Farm Job](shot.md#submit-farm-job) operator.
 
-The `farm_output` [shared path](configuration.md#shared-paths) is where Expo Manager looks for farm jobs. Approved Shot frames are copied to `publish_frames` in the Shot's [file patterns](configuration.md#file-patterns).
+The `farm_output` [shared path](configuration.md#shared-paths) is where Expo Manager looks for farm jobs. Shot frames are copied to `publish_frames` in the Shot's [file patterns](configuration.md#file-patterns).
 
 
 #### New Render Review Session
@@ -32,11 +32,12 @@ The Render Review template is loaded from `render_review.blend` in the `template
 - **Load Shot Jobs**: Load farm jobs for a specific Shot, appending them after existing strips. Supports **Filter Task Type** to restrict which Task Types are loaded.
 
 **Folder**
-- **Load Job Folder**: Manually load a farm job from a folder. Approvals are not available for media imported this way.
+- **Load Job Folder**: Manually load a farm job from a folder.
 
 **Active Render Panel**
 - **Inspect EXR**: Open the matching EXR frame for the current Shot in an Image Editor.
-- **Approve & Publish Render**: Copy the rendered frames to `publish_frames` and the video preview to `publish_file`, as defined in the project configuration, then create a new version on the Kitsu server.
+- **Publish Preview**: Copy only the MP4 preview from the render job to `publish_file`, then create a new publish on the Kitsu server. This does not copy the rendered frames.
+- **Publish Frames**: Copy the rendered frames to `publish_frames` and the MP4 preview to `publish_file`, as defined in the project configuration, then create a new publish on the Kitsu server. Publishing frames can overwrite existing published files.
 - **Open Render Job Folder**: Open the render job folder in your system's file browser.
 
-Approval also writes `metadata.json` in the render directory, recording the current source farm job folder and, when available, the previously recorded source. Use it to trace approved frames back to their render jobs.
+Frame publishing writes `metadata.json` in the render directory, recording the current source farm job folder and, when available, the previously recorded source. Preview publishing and frame publishing also write `preview_metadata.json` in the publish directory, recording which farm job folders have been published as previews. These metadata files trace published output back to its render job and identify which render sources have been published.

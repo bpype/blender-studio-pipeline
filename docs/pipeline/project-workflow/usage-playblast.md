@@ -7,7 +7,7 @@ Once your first shot is animated, you are ready to render a publish of this shot
     <img src="/media/addons/expo_manager/topmenu_open_shot.jpg" width="600" alt="Invoke Open Shot" style="display: block; margin: auto;" />
 </div>
 
-2. In the Expo Side panel, under Publish, use the [`Publish Preview`](/addons/expo-manager/shot.md#publish-preview--publish-render) operator to create a preview render of your shot and add it as a comment on your Kitsu Task for this shot:
+2. In the Expo Side panel, under Publish, use the [`Publish Preview`](/addons/expo-manager/shot.md#publish-preview-publish-frames) operator to create a preview render of your shot and add it as a comment on your Kitsu Task for this shot:
 	1. **Status:** Select the status to set your Kitsu Task to.
 	2. **Comment:** Add any notes you would like to include in your comment.
 	3. **Render Mode:** Choose viewport or scene rendering.

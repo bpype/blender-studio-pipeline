@@ -1,6 +1,6 @@
 # Final Render
 
-Once the approved image sequences have been loaded into the main edit, you are ready to create a final render of your film.
+Once the published image sequences have been loaded into the main edit, you are ready to create a final render of your film.
 
 1. Open your Edit .blend file.
 2. Render video as a PNG sequence:
