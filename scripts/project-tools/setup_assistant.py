@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from dataclasses import dataclass
 import json
+import re
 import requests
 import sys
 from pathlib import Path
@@ -17,6 +18,14 @@ import getpass
 # ./setup_assistant.py -u http://localhost/api -e admin@example.com -p mysecretpassword -r /home/nicka/test_projects/ -P linux
 
 BUILDS_INDEX = "https://builder.blender.org/download/daily/?format=json&v=1"
+EXPO_CONFIG_URL = (
+    "https://projects.blender.org/studio/expo-manager/raw/branch/main/"
+    "tests/test_configs/expo_config.toml"
+)
+EXPO_TV_CONFIG_URL = (
+    "https://projects.blender.org/studio/expo-manager/raw/branch/main/"
+    "tests/test_configs/expo_config_tv.toml"
+)
 
 
 def input_blender_branch(available_branches: dict) -> str:
@@ -259,29 +268,55 @@ def make_project_folder(project_name: str, project_root_arg: str = None) -> Path
     return project_path
 
 
+def update_toml_value(config_text: str, key: str, value: str | bool) -> str:
+    if isinstance(value, bool):
+        value_text = str(value).lower()
+    else:
+        value_text = json.dumps(value, ensure_ascii=False)
+
+    pattern = re.compile(
+        rf"^(?P<prefix>\s*{re.escape(key)}\s*=\s*)[^#\r\n]*(?P<comment>\s+#.*)?$",
+        flags=re.MULTILINE,
+    )
+    updated_text, replacement_count = pattern.subn(
+        lambda match: f"{match.group('prefix')}{value_text}{match.group('comment') or ''}",
+        config_text,
+    )
+    if replacement_count != 1:
+        raise ValueError(
+            f"Expected exactly one '{key}' entry in the Expo Manager config, "
+            f"found {replacement_count}."
+        )
+    return updated_text
+
+
+def get_expo_config_url(kitsu_project: dict) -> str:
+    production_type = kitsu_project.get("production_type")
+    if not production_type:
+        raise ValueError(
+            "Kitsu project data is missing 'production_type'; "
+            "unable to select the Expo Manager config template."
+        )
+    if production_type == "tvshow":
+        return EXPO_TV_CONFIG_URL
+    return EXPO_CONFIG_URL
+
+
 def write_config_file(
     kitsu_server_url: str, kitsu_project: dict, project_path: Path, version_control: bool
-):
-    config_data = {
-        "login_data": {
-            "host": kitsu_server_url,
-            "project_id": kitsu_project['id'],
-            "project_name": kitsu_project['name'],
-            "project_code": kitsu_project['code'],
-        },
-        "project_paths": {
-            "shot_playblast_root_dir": "shared/editorial/footage/pro/",
-            "seq_playblast_root_dir": "shared/editorial/footage/pre/",
-            "frames_root_dir": "shared/editorial/footage/post/",
-            "edit_export_dir": "shared/editorial/export/",
-        },
-        "generic_prefs": {
-            "version_control": version_control,
-        },
-    }
-    config_file = project_path.joinpath("tools/project_config.json")
-    with open(config_file, "w") as f:
-        json.dump(config_data, f, indent=4)
+) -> Path:
+    response = requests.get(get_expo_config_url(kitsu_project), timeout=30)
+    response.raise_for_status()
+
+    config_text = response.text
+    config_text = update_toml_value(config_text, "kitsu_server", kitsu_server_url)
+    config_text = update_toml_value(config_text, "kitsu_project_id", kitsu_project["id"])
+    config_text = update_toml_value(config_text, "version_backups", not version_control)
+
+    config_file = project_path.joinpath(".blender_project/expo_config.toml")
+    config_file.parent.mkdir(parents=True, exist_ok=True)
+    config_file.write_text(config_text, encoding="utf-8")
+    return config_file
 
 
 def write_blender_branch(branch_name: str, project_path: Path):
@@ -388,7 +423,7 @@ def check_version_control():
         "The Blender Studio Tools project is designed to work with version control software (Git-LFS) to manage versioning project files such as Assets & Shots."
     )
     print(
-        "If you are not using version control the Blender Kitsu add-on will create version files on your disk to provide versioning functionality."
+        "If you are not using version control, Expo Manager can create backup versions on your disk."
     )
     while True:
         answer = (
@@ -416,7 +451,7 @@ class Arguments(argparse.Namespace):
 def main():
     verify_python_version()
     parser = argparse.ArgumentParser(
-        description="Blender Studio Tools Setup Assistant. This script will help you set up your Blender-Studio-Tools project. Please follow the prompts to setup your project, set your Blender branch or use the arguments below. To learn more see https://projects.blender.org/studio/blender-studio-tools/src/branch/main/scripts/project-tools#readme"
+        description="Blender Studio Tools Setup Assistant. This script will help you set up your Blender-Studio-Tools project. Please follow the prompts to setup your project, set your Blender branch or use the arguments below. To learn more see https://studio.blender.org/tools/studio-setup/setup_assistant"
     )
     parser.add_argument("-u", "--url", type=str, help="Kitsu server URL")
     parser.add_argument("-e", "--user", type=str, help="Kitsu username/email")
@@ -465,21 +500,13 @@ def main():
     project_path = make_project_folder(selected_project["code"], args.root)
     print(f"Project path created at: {project_path}")
 
-    # Check for verson control vs disk version deployment
+    # Check for version control vs disk version deployment
     print_header("Version Control Software", 1)
     version_control = check_version_control()
 
     # Populate Folder Structure
     init_folder_structure(
         project_path.as_posix(), Path(__file__).parent.joinpath("folder_structure.json")
-    )
-    init_folder_structure(
-        project_path.joinpath("project_files").as_posix(),
-        Path(__file__).parent.joinpath("folder_structure_project_files.json"),
-    )
-    init_folder_structure(
-        project_path.joinpath("shared").as_posix(),
-        Path(__file__).parent.joinpath("folder_structure_shared.json"),
     )
 
     # Get Blender Branch
@@ -499,7 +526,7 @@ def main():
     # Download Blender Studio Extensions
     update_extensions_script = project_path.joinpath("tools/update_extensions.py")
     run_background_script(update_extensions_script)
-    # Write project config file
+    # Download and configure the Expo Manager project config
     write_config_file(KITSU_URL, selected_project, project_path, version_control)
 
     print_header("Mounting Project Folders", 1)
@@ -507,12 +534,12 @@ def main():
     print(
         f"If you are using Git-LFS to do version control please make your initial commit of project folder now."
     )
-    print("https://studio.blender.org/tools/td-guide/git-setup")
+    print("https://studio.blender.org/tools/studio-setup/git-setup")
     print()
     print(
         f"If you are using Syncthing or other to sync files, please setup your sync of {project_path.joinpath('shared').as_posix()} now."
     )
-    print("https://studio.blender.org/tools/td-guide/syncthing-setup")
+    print("https://studio.blender.org/tools/studio-setup/syncthing-setup")
 
     print()
     print(
@@ -520,7 +547,7 @@ def main():
     )
     print(f"{project_path.joinpath('tools/deployment_assistant.py').as_posix()}")
     print(
-        "https://projects.blender.org/studio/blender-studio-tools/src/branch/main/scripts/project-tools#readme"
+        "https://studio.blender.org/tools/studio-setup/deployment_assistant"
     )
     print_header("Completed! Setup Assistant", 2)
 

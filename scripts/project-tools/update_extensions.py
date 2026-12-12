@@ -104,8 +104,8 @@ download_folder_path = (current_file_folder_path / "../shared/artifacts/extensio
 update_blender_studio_extensions(download_folder_path)
 
 # Customize this script to download extensions from other sources
-# download_file(
-#    "https://projects.blender.org/studio/blender-studio-tools/archive/main.zip",
-#    download_folder_path,
-#    "blender-studio-tools-main.zip",
-# )
+download_file(
+   "https://projects.blender.org/studio/expo-manager/releases/download/latest/expo_manager_latest.zip",
+   download_folder_path,
+   "expo_manager_latest.zip",
+)

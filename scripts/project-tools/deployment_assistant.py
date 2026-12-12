@@ -41,15 +41,15 @@ def main():
 
     print_header("Blender Studio Tools Deployment Assistant", 2)
 
-    run_blender = Path(__file__).parent.joinpath("run_blender.py")
-    set_blender_kitsu_prefs = Path(__file__).parent.joinpath("set_blender_kitsu_prefs.py")
+    run_blender = Path(__file__).parent.joinpath("run_blender.py").resolve()
+    set_expo_manager_prefs = Path(__file__).parent.joinpath("set_expo_manager_prefs.py")
     run_script(
         [
             sys.executable,
             run_blender.as_posix(),
             "--background",
             "--python",
-            set_blender_kitsu_prefs.as_posix(),
+            set_expo_manager_prefs.as_posix(),
         ]
     )
 
@@ -59,14 +59,17 @@ def main():
         # On Windows, we need to run the update script in a new console window
         install_shortcut = Path(__file__).parent.joinpath("install_desktop_file.sh")
         run_script([install_shortcut.as_posix()])
-        print("Shortcut Successfully created!")
+        shortcut_created = True
     else:
-        print("Skipping desktop file creation on non-Linux systems.")
+        shortcut_created = False
         print("To learn how to create a desktop file, please refer to the documentation.")
-        print("https://studio.blender.org/tools/td-guide/blender_setup#create-shortcut")
-        return
+        print("https://studio.blender.org/tools/tools/scripts/project-tools/project-blender#create-shortcut")
 
     print_header("Completed! Deployment Assistant", 2)
+    print(f"Launch Blender with: {run_blender}")
+    if shortcut_created:
+        project_name = run_blender.parent.parent.name
+        print(f"Or with the desktop shortcut: blender_{project_name}.desktop")
 
 
 if __name__ == "__main__":

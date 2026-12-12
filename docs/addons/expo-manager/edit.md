@@ -39,6 +39,8 @@ The Active Shot panel lets you manage the relationship between your strips and S
 ### Link Shot
 When a media strip is not linked, use the `Link Shot` operator to associate it with a Shot on Kitsu.
 
+If several unlinked strips are selected, this becomes the `Link Shots` operator: it matches each selected strip to a Shot on Kitsu by name (the Sequence is inferred from the matched Shot) and creates a metadata strip for each match. Strips with no matching Shot name are skipped and reported.
+
 ### Unlink Shot
 If you select a media strip or metadata strip linked to Kitsu, use the `Unlink Shot` operator to disconnect it from the Shot.
 
@@ -47,6 +49,10 @@ Select linked metadata strips to render a still image for each Shot and upload i
 
 ### Render Shot
 Select linked metadata strips to render preview movies from the media on your timeline and upload them to the associated Shots on Kitsu.
+
+### Media Version
+![Media Version](/media/addons/expo_manager/edit_media_version.jpg)
+When a single movie strip is selected, the Active Shot panel shows its source filepath. For a strip linked to a Shot, the triangle buttons next to it switch between the available published versions of that Shot's Task.
 
 
 ## Sync Shots
@@ -74,6 +80,7 @@ The Edit's [file patterns](configuration.md#file-patterns) determine the export'
 ![Edit Export Publish](/media/addons/expo_manager/edit_publish.jpg)
 
 - **Task Type**: The Edit file maps only to the Edit entity. When publishing, you can select the Task Type for the Publish.
+- **Version**: Every Publish creates a new version by default. If `publish_overwrite` is enabled in the [project configuration](configuration.md#configuration-values), a Version dropdown lets you overwrite an existing version instead of creating a new one. The replacement media is uploaded as a new comment under that version number; the comment(s) that previously held that version keep their original text and date but have their media removed.
 - **Status**: Set your Task's status (Done, WIP, Retake, etc.), which will appear in the comment alongside your Edit revision.
 - **Comment**: Add details to accompany your Publish.
 - **Thumbnail Frame**: Select which frame (within the render frame of your timeline) to use as a thumbnail. Uses the current frame by default.

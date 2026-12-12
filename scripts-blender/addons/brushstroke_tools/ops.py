@@ -30,7 +30,7 @@ class BSBST_OT_new_brushstrokes(bpy.types.Operator):
         settings.brushstroke_method = self.method
 
         if settings.curve_mode == 'GP':
-            brushstrokes_data = bpy.data.grease_pencils.new(name)
+            brushstrokes_data = utils.get_grease_pencil_compatibility(name)
             bs_layer = brushstrokes_data.layers.new('Brushstrokes')
             bs_layer.frames.new(1)
         elif settings.curve_mode == 'CURVE':
@@ -52,7 +52,7 @@ class BSBST_OT_new_brushstrokes(bpy.types.Operator):
     def new_flow_object(self, context, name, surface_object):
         settings = context.scene.BSBST_settings
         if settings.curve_mode == 'GP':
-            flow_data = bpy.data.grease_pencils.new(name)
+            flow_data = utils.get_grease_pencil_compatibility(name)
             fl_layer = flow_data.layers.new('Flow')
             fl_layer.frames.new(1)
         elif settings.curve_mode == 'CURVE':

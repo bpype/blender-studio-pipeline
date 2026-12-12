@@ -29,6 +29,7 @@ Create a Publish for the Asset Task on Kitsu directly from your blend file. This
 
 - **Publish Type**: Select either *Image* or *Video* mode. Most Assets only require an image, but video may be useful for turnarounds or test animations.
 - **Task Type**: The Asset file maps only to the Asset entity. When publishing, you can select the Task Type (e.g. modeling or shading) for the Publish.
+- **Version**: Every Publish creates a new version by default. If `publish_overwrite` is enabled in the [project configuration](configuration.md#configuration-values), a Version dropdown lets you overwrite an existing version instead of creating a new one. The replacement media is uploaded as a new comment under that version number; the comment(s) that previously held that version keep their original text and date but have their media removed.
 - **Status**: Set your Task's status (Done, WIP, Retake, etc.), which will appear in the comment alongside your Publish revision.
 - **Comment**: Add details to accompany your Publish.
 - **Render Mode**: Choose either *Scene* or *Viewport* rendering. Viewport uses what you see in the 3D viewport; Scene matches the output of `Render Image`.

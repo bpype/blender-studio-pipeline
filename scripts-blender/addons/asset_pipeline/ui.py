@@ -53,7 +53,7 @@ class ASSETPIPE_PT_working_files(Panel):
 
     def draw(self, context: Context) -> None:
         for file in Path(bpy.data.filepath).parent.parent.glob("*.blend"):
-            name = f"Open {file.name.strip('.blend')}"
+            name = f"Open {file.stem}"
             self.layout.operator("assetpipe.open_file", text=name).filepath = str(file)
 
 
@@ -162,7 +162,7 @@ class ASSETPIPE_PT_sync(Panel):
                 push_text += issues_text
         layout.operator("assetpipe.sync_push", text=sync_text, icon="FILE_REFRESH").pull = True
 
-        header, panel = layout.panel("Asset Pipeline Sync Steps")
+        header, panel = layout.panel("Asset Pipeline Sync Steps", default_closed=True)
         header.label(text="Steps")
         if panel:
             panel.separator()
