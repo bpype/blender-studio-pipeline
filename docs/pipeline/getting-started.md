@@ -29,4 +29,4 @@ At Blender Studio, we want to share what we know about making animated films. Th
 
 - **Python**: Sometimes you need to run scripts outside of Blender. Having the right [Python](/studio-setup/python.md) installed on all your machines is important.
 
-- **Rendering**: We use [Flamenco](/studio-setup/flamenco_setup.md) as our render-farm solution. It runs on all our workstations, allowing them to form a distributed render farm within the studio. If you choose, you can also render locally using [Expo Manager](/addons/expo-manager/shot.md#publish-preview--publish-render).
+- **Rendering**: We use [Flamenco](/studio-setup/flamenco_setup.md) as our render-farm solution. It runs on all our workstations, allowing them to form a distributed render farm within the studio. If you choose, you can also render locally using [Expo Manager](/addons/expo-manager/shot.md#publish-preview-publish-frames).

@@ -7,10 +7,10 @@ Returning to your edit .blend file, you can now load the publish from the shot f
 </div>
 
 2. Select the Metadata Strip associated with your shot.
-3. From the Sequencer Side Panel, select `Pull 1 Shot`.
+3. From the Sequencer Side Panel's Shot Publishes panel, select `Import Preview 1 Shot`.
 <div style="padding: 12px; background: var(--color-bg-secondary, transparent); border-radius: 8px; margin-bottom: 20px;">
     <img src="/media/addons/expo_manager/edit_pull_shot_publish.jpg" width="600" alt="Import Shot Publish" style="display: block; margin: auto;" />
 </div>
 
-4. Enable `Import Latest Previews`, then select the Task Type you would like to load the publish from and an empty preview channel.
+4. Select the Task Type you would like to load the publish from and an empty preview channel.
 5. Your new publish will be imported with the same timing as the corresponding metadata strip.

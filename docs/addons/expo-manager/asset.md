@@ -25,6 +25,8 @@ The `asset_type_to_override` [Shot Builder setting](configuration.md#shot-builde
 ## Publish
 Create a Publish for the Asset Task on Kitsu directly from your blend file. This creates a [Publish revision and comment](https://kitsu.cg-wire.com/guides/review-publishing/publish/#publish-a-preview-as-a-version) on the specified Kitsu Task. If publishing backups are enabled, this also creates a [backup version](backups.md).
 
+A folder button next to the Publish operator opens the Asset Task's `publish_dir` once it exists.
+
 ![Asset Publish](/media/addons/expo_manager/asset_publish_preview.jpg)
 
 - **Publish Type**: Select either *Image* or *Video* mode. Most Assets only require an image, but video may be useful for turnarounds or test animations.

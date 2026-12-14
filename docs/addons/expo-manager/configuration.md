@@ -19,7 +19,7 @@ These values belong at the top level of the TOML file, before any section headin
 | `kitsu_project_id` | ID of the production on Kitsu, required to [start a project session](introduction.md#setting-add-on-preferences). Find it in the production's URL after `/productions/`. |
 | `3d_start` | Default start frame for shot files. Each Shot's start frame is tracked on the Kitsu server; update it with [Push Frame Range](shot.md#frame-range). |
 | `version_backups` | Enables disk [backups](backups.md) when publishing and exposes the manual backup panel. |
-| `publish_overwrite` | Allows a Publish to overwrite an existing version on Kitsu instead of always creating a new one; see [Publishing](shot.md#publish-preview--publish-render). Defaults to `false`. |
+| `publish_overwrite` | Allows a Publish to overwrite an existing version on Kitsu instead of always creating a new one; see [Publishing](shot.md#publish-preview-publish-frames). Defaults to `false`. |
 | `convention_required` | Require all [convention checks](conventions.md) to pass before publishing. |
 | `farm_job_type` | Flamenco job type used when [submitting a farm job](shot.md#submit-farm-job). Set this to a job type available on your Flamenco server. |
 
@@ -43,7 +43,7 @@ The `[patterns.Shot]`, `[patterns.Sequence]`, `[patterns.Asset]`, and `[patterns
 | `file` | Filename of the working `.blend` file, used by the [File Builder](file_builder.md). |
 | `publish_dir` | Directory for [published Shot previews](shot.md#publishing) or [Edit exports](edit.md#export-publish). |
 | `publish_file` | Filename for a [published Shot preview](shot.md#publishing) or [Edit export](edit.md#export-publish). |
-| `publish_frames` | Directory for a Shot Task's [rendered image sequence](shot.md#publish-preview-publish-render), used by [Render Review](render-review.md). |
+| `publish_frames` | Directory for a Shot Task's [rendered image sequence](shot.md#publish-preview-publish-frames), used by [Render Review](render-review.md). |
 
 ### Pattern Tokens
 

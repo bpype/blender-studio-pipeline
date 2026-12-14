@@ -41,18 +41,20 @@ The `load_editorial_ref` [Shot Builder setting](configuration.md#shot-builder) c
 Output collections define how information moves downstream between Shot Tasks. The [Shot Builder settings](configuration.md#shot-builder), `output_col_create` and `output_col_link_mapping`, control which collections are created and linked.
 
 ## Publishing
-The Publish panel offers Preview and Render publishing, as well as Farm Job submission. Each uses specific file paths. Previews and renders are images or movies that represent a snapshot of your work and are uploaded as comments to your Kitsu server.
+The Publish panel offers Preview and frame publishing, as well as Farm Job submission. Each uses specific file paths. Previews and renders are images or movies that represent a snapshot of your work and are uploaded as comments to your Kitsu server.
 
 The Shot's [file patterns](configuration.md#file-patterns) specify `publish_dir`, `publish_file`, and `publish_frames`.
 
 ![Shot Publish Panel](/media/addons/expo_manager/shot_publish.jpg)
 
-### Publish Preview & Publish Render
+Each operator in the Publish panel has a folder button beside it that opens its output folder in your system's file browser. The button only appears once that folder exists.
+
+### Publish Preview & Publish Frames
 Create a Publish for the Shot Task on Kitsu directly from your blend file. This creates a [Publish revision and comment](https://kitsu.cg-wire.com/guides/review-publishing/publish/#publish-a-preview-as-a-version) on the specified Kitsu Task. If publishing backups are enabled, this also creates a [backup version](backups.md).
 
-**Publish Preview** creates a preview movie in `publish_dir` using `publish_file` from your [file patterns](configuration.md#file-patterns).
+**Publish Preview** creates a preview movie in `publish_dir` using `publish_file` from your [file patterns](configuration.md#file-patterns). Its folder button opens `publish_dir`.
 
-**Publish Render** creates an image sequence in `publish_frames` and a preview movie of that sequence in `publish_dir`.
+**Publish Frames** creates an image sequence in `publish_frames` and a preview movie of that sequence in `publish_dir`. Its folder button opens `publish_frames`.
 
 ![Shot Publish Preview](/media/addons/expo_manager/shot_publish_preview.jpg)
 
@@ -66,7 +68,7 @@ Create a Publish for the Shot Task on Kitsu directly from your blend file. This 
 
 ### Submit Farm Job
 
-Submit your current Shot Task to the [Flamenco](https://flamenco.blender.org/) render farm. The job renders the current file's frame range and uses path components configured in your [file patterns](configuration.md#file-patterns). Farm jobs can be reviewed and published using [Render Review](render-review.md). The `farm_job_type` [project setting](configuration.md#project-settings) selects a [job type](https://flamenco.blender.org/usage/job-types/) configured on your Flamenco server. Once a farm output folder exists for the active Shot Task, an "Open Folder" button appears next to "Submit Farm Job".
+Submit your current Shot Task to the [Flamenco](https://flamenco.blender.org/) render farm. The job renders the current file's frame range and uses path components configured in your [file patterns](configuration.md#file-patterns). Farm jobs can be reviewed and published using [Render Review](render-review.md). The `farm_job_type` [project setting](configuration.md#project-settings) selects a [job type](https://flamenco.blender.org/usage/job-types/) configured on your Flamenco server. Once a farm output folder exists for the active Shot Task, a folder button appears next to "Submit Farm Job" to open it.
 
 ![Shot Submit Farm Job](/media/addons/expo_manager/shot_submit_farm_job.jpg)
 

@@ -17,11 +17,6 @@ Most productions begin with a previz or storyboard step, showing the overall dir
 
 4. Populate your new edit file with your previz or storyboard.
 5. Use the [`Bulk Rename`](/addons/expo-manager/edit.md#bulk-rename) Operator to set the naming for your strips by their Shot names. Each Shot on needs to be associated with a sequence. If needed you can create a sequence on the Kitsu server if you haven't created one yet.
-
-<div style="padding: 12px; background: var(--color-bg-secondary, transparent); border-radius: 8px; margin-bottom: 20px;">
-    <img src="/media/addons/expo_manager/edit_bulk_rename_full.jpg" width="600" alt="New Metadata Strip" style="display: block; margin: auto;" />
-</div>
-
 6. With your renamed strips selected, use the [`Create Shots`](/addons/expo-manager/edit.md#create-shots) operator to populate matching Kitsu Shot entities per strip (using the strip name as the Shot name).
 
 <div style="padding: 12px; background: var(--color-bg-secondary, transparent); border-radius: 8px; margin-bottom: 20px;">
