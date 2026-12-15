@@ -201,7 +201,7 @@ def merge_task_layer(
     start_time = time.time()
     local_col = assetpipe.asset_collection
     if not local_col:
-        return "Unable to find Asset Collection"
+        return None, "Unable to find Asset Collection"
     col_base_name = local_col.name
     local_suffix = constants.LOCAL_SUFFIX
     external_suffix = constants.EXTERNAL_SUFFIX
